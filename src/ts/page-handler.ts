@@ -4,6 +4,8 @@
  * @description Manages the Single Page Application (SPA) logic.
  */
 
+import { renderMenu } from "./render-menu";
+
 interface PageModule {
   readonly pageTemplate: HTMLTemplateElement;
 }
@@ -19,7 +21,7 @@ if (Object.keys(pageFiles).length === 0) {
 }
 
 const pageInits: Record<string, () => void> = {
-  
+  'menu': renderMenu
 };
 
 /**
@@ -91,7 +93,6 @@ function renderPageContent (app: HTMLElement, pages: Pages, activePage: string, 
   } else {
     app.appendChild(pages['nf'].content.cloneNode(true));
   }
-
 
   window.scrollTo(0, 0);
 
