@@ -1,0 +1,11 @@
+@use '../core/' as *;
+
+header {
+  padding: 1rem $standard-padding;
+  background-color: $color-secondary;
+}
+
+.header-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
