@@ -10,7 +10,7 @@ async function fetchCurrentDishesData(): Promise<void> {
     const response = await fetch('https://projekt.api.clr-server.com/dishes/current-week', {
       method: 'GET'
     });
-
+    
     dishes = await response.json();  
     dishes.sort((a, b) => a.price - b.price);
     return;

@@ -9,7 +9,7 @@
     gap: 2rem;
     justify-content: space-around;
     align-items: center;
-    background-color: $color-secondary;
+    background-color: $color-primary;
     z-index: 100;
     a {
       padding: 2rem 0;
@@ -20,6 +20,10 @@
 .hamburger-button {
   display: flex;
   font-size: 2em;  
+}
+
+body:has([data-open="true"]) {
+  overflow: hidden;
 }
 
 .nav-list[data-open="true"] {
@@ -41,6 +45,18 @@
     background-color: $text-primary;
   }
 }
+
+:root[data-theme="light"] {
+  .hamburger-button {
+    color: $text-primary-inverse;
+  }
+  .active-page {
+    &::after {
+      background-color: $text-primary-inverse;
+    }
+  }
+}
+
 
 @media (min-width: 992px) {
   .nav-list {

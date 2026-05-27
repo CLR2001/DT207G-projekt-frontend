@@ -1,0 +1,126 @@
+@use '../core' as *;
+
+.about-main {
+  display: grid;
+  padding: 3rem 0;
+  border-radius: 1rem;
+  background-color: $color-secondary;
+  text-align: center;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.02),
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 4px 8px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 0, 0, 0.02),
+    0 16px 32px rgba(0, 0, 0, 0.02);
+  section {
+    padding: 0 $standard-padding;
+  }
+  h2 {
+    font-size: 1.75em;
+
+  }
+  img {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    margin-bottom: 4rem;
+  }
+}
+
+.about-hero {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.about-story {
+  h2 {
+    margin-bottom: 2rem;
+  }
+  p {
+    max-width: $p-width;
+    margin: auto;
+  }
+  p ~ p {
+    margin: 0 auto;
+    margin-top: 1ch;
+    margin-bottom: 2rem;
+  }
+}
+
+
+.about-values {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  img {
+    object-position: bottom center;
+  }
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  .value-card {
+    display: grid;
+    gap: 1ch;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.about-team {
+  h2 {
+    margin-bottom: 3rem;
+  }
+}
+
+.team-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.team-member {
+  display: grid;
+  gap: 1ch;
+  place-items: center;
+  max-width: $p-width;
+  margin: auto;
+  picture {
+    aspect-ratio: 1 / 1;
+    width: fit-content;
+  }
+  img {
+    height: 100%;
+    width: 100%;
+    max-height: 20rem;
+    max-width: 20rem;
+    margin-bottom: 1ch;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-main {
+    img {
+      max-height: 200px;
+    }
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .team-container {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+    img {
+      max-height: 20rem;
+    }
+  }
+}

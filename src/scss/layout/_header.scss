@@ -2,10 +2,16 @@
 
 header {
   padding: 1rem $standard-padding;
-  background-color: $color-secondary;
+  background-color: $color-primary;
 }
 
 .header-content {
   display: grid;
   grid-template-columns: 1fr auto;
+}
+
+:root[data-theme="light"] {
+  header {
+    color: $text-primary-inverse;
+  }
 }

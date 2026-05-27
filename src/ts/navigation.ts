@@ -10,11 +10,11 @@
  */
 export function initNavigation(): void {
   // 1. Selects DOM elements
-  const nav = document.querySelector<HTMLElement>('header nav');
+  const nav = document.querySelector<HTMLElement>('.nav-list');
   const header = document.querySelector<HTMLElement>('header');
-  const hamburgerButton = document.querySelector<HTMLButtonElement>('.hamburger-button');
-  const navigationLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-list a, .header-logo');
-  if (!nav || !hamburgerButton || !header) return;
+  const hamburgerButton = document.querySelector<HTMLButtonElement>('.hamburger-button')
+  const navigationButtons = document.querySelectorAll<HTMLButtonElement>('.nav-list button:not(.log-out-button)');
+  if (!nav || !header || !hamburgerButton) return;
 
   // 2. Initial runs on load
   updateScrollbarWidth();
@@ -39,9 +39,9 @@ export function initNavigation(): void {
     hamburgerButton.innerHTML = `<svg class="icon"><use href="#icon-hamburger-${icon}"></use></svg>`;
   });
 
-  // 5. Closes menu when clicking on links
-  navigationLinks.forEach(link => {
-    link.addEventListener('click', () => closeMenu(nav, hamburgerButton));
+  // 5. Closes menu when clicking on button
+  navigationButtons.forEach(button => {
+    button.addEventListener('click', () => closeMenu(nav, hamburgerButton));
   });
 }
 
@@ -65,7 +65,7 @@ function closeMenu(nav: HTMLElement, hamburgerButton: HTMLButtonElement): void {
  * @param {boolean} value - True to set elements as inert, false to remove.
  */
 function toggleInert(value: boolean): void {
-  const elements = document.querySelectorAll<HTMLElement>('body > :not(header)');
+  const elements = document.querySelectorAll<HTMLElement>('body > :not(header, #app), .admin-main > :not(aside)');
 
   elements.forEach(element => {
     element.inert = value;
@@ -87,6 +87,5 @@ function updateScrollbarWidth(): void{
  */
 function headerHeight(header: HTMLElement): void {
   if (!header) return;
-
   document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`); 
 }
