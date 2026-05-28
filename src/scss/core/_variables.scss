@@ -16,7 +16,7 @@ $text-muted-inverse: var(--text-muted-inverse);
 
 @mixin light-theme() {
   --color-primary: #223D34;
-  --color-secondary: rgb(228, 228, 228);
+  --color-secondary: rgb(238, 238, 238);
   --color-accent: rgb(209, 150, 41);
   --color-background: #F8FAFC;
   --color-background-inverse: #121212;
@@ -28,7 +28,7 @@ $text-muted-inverse: var(--text-muted-inverse);
 
 @mixin dark-theme() {
   --color-primary: #223D34;
-  --color-secondary: #1b1b1c;
+--color-secondary: #1b1b1c  ;
   --color-accent: blue;
   --color-background: #0e0e0e;
   --color-background-inverse: #F8FAFC;

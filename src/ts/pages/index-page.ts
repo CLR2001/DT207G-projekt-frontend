@@ -9,13 +9,16 @@ template.innerHTML = `
     ${getOptimizedImage(titleURL, {alt: "Skafferiet logga", layout: "full", lazy: false, priority: true})}
   </div>
 </section>
-<section class="">
-  <div class="">
-    
+
+<section class="welcome-container">
+  <p>
+    Välkommen till Skafferiet. Vi är en modern bistro där kärleken till de lokala råvarorna står i centrum. Här samlas vi kring ärlig mat, goda drycker och stunderna som uppstår när vi delar en måltid tillsammans.
+  </p>
+  <div class="link-container">
+    <a href="/" data-page="menu">Vår meny</a>
+    <a href="/" data-page="about">Om oss</a>
   </div>
 </section>
-
-
 
 
 
@@ -35,7 +38,7 @@ template.innerHTML = `
     </li>
     <li>
       <h3>Hitta hit</h3>
-      <p>Address: <a href="https://www.google.com/maps">Skafferivägen 1</a></p>
+      <p>Address: <a href="https://www.google.com/maps" target="_blank">Skafferivägen 1</a></p>
     </li>
     <li>
       <h3>Kontakt</h3>

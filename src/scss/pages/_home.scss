@@ -11,11 +11,71 @@ main {
 .hero-container {
   display: grid;
   place-items: center;
-  height: 30svh;
+  margin: 3rem 0;
   img {
-    max-height: 10rem;
+    max-height: 6rem;
+    user-select: none;
   }
 }
+
+:root[data-theme="dark"] {
+  .hero-container {
+    img {
+      filter: grayscale(1) brightness(5);
+    }
+  }
+  .link-container {
+    a {
+      color: $text-primary;
+    }
+  }
+}
+
+.welcome-container {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin: 3rem 0 6rem 0;
+  font-size: 1.1em;
+  text-align: center;
+  p {
+    max-width: $p-width;
+    margin: auto;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    top: -3rem;
+    left: 20%;
+    height: 1px;
+    width: 60%;
+    background-color: $text-muted;
+    opacity: 0.5;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -3rem;
+    left: 20%;
+    height: 1px;
+    width: 60%;
+    background-color: $text-muted;
+    opacity: 0.5;
+  }
+}
+
+.link-container {
+  display: flex;
+  gap: 2rem;
+  margin: auto;
+  a {
+    padding: 1ch 2ch;
+    border-radius: 1ch;
+    color: $text-primary-inverse;
+    background-color: $color-primary;
+  }
+}
+
 
 .info-content {
   width: fit-content;
