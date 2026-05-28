@@ -27,10 +27,7 @@ template.innerHTML = `
     <li>
     <h3>Öppetider:</h3>
       <ul class="times-list">
-        <li><b>M: </b>11:00 - 22:00</li>
-        <li><b>T: </b>11:00 - 22:00</li>
-        <li><b>O: </b>11:00 - 22:00</li>
-        <li><b>T: </b>11:00 - 22:00</li>
+        <li><b>M - T: </b>11:00 - 22:00</li>
         <li><b>F: </b>11:00 - 23:00</li>
         <li><b>L: </b>12:00 - 23:00</li>
         <li><b>S: </b>12:00 - 20:00</li>

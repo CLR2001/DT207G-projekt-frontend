@@ -4,6 +4,9 @@
  * @description Manages light/dark theme switching and saves user preference via localStorage.
  */
 
+import wavesDark from '/src/assets/pictures/waves-dark.svg';
+import wavesLight from '/src/assets/pictures/waves-light.svg';
+
 /**
  * Valid theme options.
  */
@@ -34,9 +37,9 @@ function applyTheme(
   if (waves) {
     waves.forEach(wave => {
       if (theme === 'dark') {
-        wave.src = '/src/assets/pictures/waves-dark.svg';
+        wave.src = wavesDark;
       } else {
-        wave.src = '/src/assets/pictures/waves-light.svg';
+        wave.src = wavesLight
       }
     })
   }
