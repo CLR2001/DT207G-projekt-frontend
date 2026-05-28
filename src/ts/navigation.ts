@@ -13,7 +13,7 @@ export function initNavigation(): void {
   const nav = document.querySelector<HTMLElement>('.nav-list');
   const header = document.querySelector<HTMLElement>('header');
   const hamburgerButton = document.querySelector<HTMLButtonElement>('.hamburger-button')
-  const navigationButtons = document.querySelectorAll<HTMLButtonElement>('.nav-list button:not(.log-out-button)');
+  const navigationLinks = document.querySelectorAll<HTMLButtonElement>('.nav-list a');
   if (!nav || !header || !hamburgerButton) return;
 
   // 2. Initial runs on load
@@ -39,9 +39,9 @@ export function initNavigation(): void {
     hamburgerButton.innerHTML = `<svg class="icon"><use href="#icon-hamburger-${icon}"></use></svg>`;
   });
 
-  // 5. Closes menu when clicking on button
-  navigationButtons.forEach(button => {
-    button.addEventListener('click', () => closeMenu(nav, hamburgerButton));
+  // 5. Closes menu when clicking on link
+  navigationLinks.forEach(link => {
+    link.addEventListener('click', () => closeMenu(nav, hamburgerButton));
   });
 }
 

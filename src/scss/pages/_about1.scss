@@ -55,6 +55,9 @@
   display: grid;
   gap: 2rem;
   margin-bottom: 2rem;
+}
+
+.about-values ~ picture {
   img {
     object-position: bottom center;
   }

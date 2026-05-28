@@ -30,6 +30,16 @@ function applyTheme(
     button.innerHTML = `<svg class="icon"><use href="#icon-${theme}-mode"></use></svg>`; 
   }
   if (metaColor) metaColor.content = theme;
+  const waves = document.querySelectorAll<HTMLImageElement>('.waves');
+  if (waves) {
+    waves.forEach(wave => {
+      if (theme === 'dark') {
+        wave.src = '/src/assets/pictures/waves-dark.svg';
+      } else {
+        wave.src = '/src/assets/pictures/waves-light.svg';
+      }
+    })
+  }
 }
 
 /**
@@ -48,8 +58,8 @@ export function initThemeHandler(): void {
    * 3. Default: 'light'
    */
   const savedTheme = localStorage.getItem('theme') as Theme | null;
-  const initialTheme: Theme = savedTheme || (prefersDarkMode ? 'dark' : 'light');
-  applyTheme(initialTheme, button, metaColor);
+  const theme: Theme = savedTheme || 'light';
+  applyTheme(theme, button, metaColor);
 
   // Applies button logic.
   if (!button) return;
