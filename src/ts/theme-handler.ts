@@ -49,7 +49,6 @@ function applyTheme(
 export function initThemeHandler(): void {
   const metaColor = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   const button = document.querySelector<HTMLButtonElement>('.theme-button');
-  const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   /**
    * Applies initial theme with following prioritization:
